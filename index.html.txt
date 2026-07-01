@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anna | A Netflix Story ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+/* Netflix intro */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  animation: fadeOut 3s forwards;
+}
+
+.logo {
+  font-size: 80px;
+  font-weight: bold;
+  color: #e50914;
+  animation: zoom 3s forwards;
+}
+
+@keyframes zoom {
+  0% { transform: scale(0.3); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* Main */
+#main {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: none;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  bottom: 60px;
+  left: 50px;
+  z-index: 2;
+}
+
+.overlay h1 {
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <div class="logo">N</div>
+</div>
+
+<div id="main">
+
+  <video id="video" playsinline controls poster="photo.jpg">
+    <source src="goodmorning.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay">
+    <h1>Good Morning, Anna ❤️</h1>
+    <button onclick="playVideo()">▶ Play</button>
+  </div>
+
+</div>
+
+<script>
+window.onload = () => {
+  setTimeout(() => {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  }, 3000);
+};
+
+function playVideo() {
+  const video = document.getElementById("video");
+  video.play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>
